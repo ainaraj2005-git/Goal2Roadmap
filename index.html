@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Roadmap Generator · Customizable</title>
+  
+  <!-- CSS file link -->
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Google Fonts for professional look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i class="fas fa-route"></i>
+        </div>
+        <div>
+          <h1>Roadmap Generator</h1>
+          <span class="subtitle">Fully Customizable</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <i class="fas fa-robot"></i>
+        <span>v2.0</span>
+      </div>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section">
+      <div class="input-wrapper">
+        <div class="input-icon">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <input 
+          type="text" 
+          id="goalInput" 
+          placeholder="Enter your learning goal (e.g., Full Stack Developer, Data Science, UI/UX)" 
+          value="Full Stack Developer"
+        />
+        <button id="generateBtn">
+          <i class="fas fa-wand-magic-sparkles"></i>
+          Generate
+        </button>
+      </div>
+      <p class="input-hint">
+        <i class="fas fa-lightbulb"></i>
+        Try: Web Developer, Machine Learning, Android, Cybersecurity, or any custom goal
+      </p>
+    </section>
+
+    <!-- Roadmap Container -->
+    <section class="roadmap-container" id="roadmapContainer">
+      <div class="roadmap-header">
+        <div class="roadmap-title-section">
+          <h2 id="roadmapTitle">
+            <i class="fas fa-map-signs"></i>
+            Your Roadmap
+          </h2>
+        </div>
+        <div class="roadmap-stats">
+          <span class="stat-item" id="totalDaysDisplay">
+            <i class="fas fa-calendar-day"></i>
+            <span>0 days</span>
+          </span>
+          <span class="stat-item" id="totalStepsDisplay">
+            <i class="fas fa-list-check"></i>
+            <span>0 steps</span>
+          </span>
+        </div>
+      </div>
+
+      <div id="stepList" class="step-list">
+        <div class="empty-state">
+          <i class="fas fa-rocket empty-icon"></i>
+          <h3>Ready to build your roadmap</h3>
+          <p>Enter your goal above and click "Generate" to get started</p>
+        </div>
+      </div>
+
+      <div class="roadmap-actions">
+        <button id="resetBtn" class="reset-btn">
+          <i class="fas fa-rotate-left"></i>
+          Reset Roadmap
+        </button>
+        <button id="exportBtn" class="export-btn" style="display:none;">
+          <i class="fas fa-download"></i>
+          Export as Text
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Alarm Toast Notification -->
+  <div id="alarmToast" class="toast-notification">
+    <div class="toast-icon">
+      <i class="fas fa-bell"></i>
+    </div>
+    <div class="toast-content">
+      <div class="toast-title">Alarm</div>
+      <div class="toast-message">Complete today's target!</div>
+    </div>
+    <button class="toast-close" onclick="this.parentElement.classList.remove('show')">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript files -->
+  <script src="roadmaps.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
